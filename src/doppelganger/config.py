@@ -11,7 +11,7 @@ from doppelganger.models import ConfigError, ForgejoRef, MirrorSettings, NamingS
 from doppelganger.urls import parse_go_duration_seconds
 
 _NAME = re.compile(r"[a-zA-Z0-9_.-]+")
-_LOCK_PATH = "/tmp/mirrorctl.lock"  # noqa: S108 - run_lock opens without following symlinks.
+_LOCK_PATH = "/tmp/doppel.lock"  # noqa: S108 - run_lock opens without following symlinks.
 
 
 @dataclass(frozen=True, repr=False)

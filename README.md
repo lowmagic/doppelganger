@@ -1,6 +1,6 @@
 # doppelganger
 
-`mirrorctl` reconciles a GitHub account and explicitly configured organizations into one-way Forgejo pull mirrors.
+`doppel` reconciles a GitHub account and explicitly configured organizations into one-way Forgejo pull mirrors.
 Forgejo schedules Git fetches. Each reconciliation reads fresh inventories and creates missing mirrors or updates
 their interval and visibility.
 
@@ -8,10 +8,10 @@ Install uv 0.13.8, then run `uv sync --frozen`. Copy [config.example.toml](confi
 `config.toml`, edit the owners and Forgejo URL, and export the two tokens from your secret store.
 
 ```sh
-uv run mirrorctl validate --verbose
-uv run mirrorctl plan
-uv run mirrorctl apply
-uv run mirrorctl status --json
+uv run doppel validate --verbose
+uv run doppel plan
+uv run doppel apply
+uv run doppel status --json
 make check
 ```
 
@@ -38,7 +38,7 @@ shape of a protected Compose env file.
 ### Rotate credentials
 
 1. Issue a replacement token with equivalent access. Update the secret store and restart the daemon, or reload
-   the environment before the next standalone run. Run `mirrorctl validate`.
+   the environment before the next standalone run. Run `doppel validate`.
 2. For GitHub rotation, update each existing private pull mirror's upstream authentication in Forgejo's
    repository mirror settings or through the supported administrative procedure for your Forgejo version.
    Forgejo persists the authentication during migration in its internal storage or bare repository configuration.
@@ -49,7 +49,7 @@ shape of a protected Compose env file.
 
 ## Configuration and exit codes
 
-`--config` takes precedence over `MIRRORCTL_CONFIG`, which takes precedence over `./config.toml`. The
+`--config` takes precedence over `DOPPEL_CONFIG`, which takes precedence over `./config.toml`. The
 [example configuration](config.example.toml) documents all settings and defaults.
 
 - Omitting `forgejo.owner` preserves `owner/repo`. Use `owner_map` to remap selected namespaces. With
@@ -78,14 +78,14 @@ shape of a protected Compose env file.
 ## Deployment
 
 **Compose or TrueNAS Custom App.** Copy `.env.example` to `.env` and restrict it to its owner. Create `data/`
-owned by UID/GID 3107 and set `lock_path = "/data/mirrorctl.lock"` to coordinate containers sharing the mount.
+owned by UID/GID 3107 and set `lock_path = "/data/doppel.lock"` to coordinate containers sharing the mount.
 Run `docker compose up -d --build` for a local build. For a TrueNAS Custom App, use the Compose service with
 absolute mount paths and a published image pinned by digest. Provide network access to the APIs and ensure
 Forgejo itself can reach GitHub to fetch. There are no inbound ports.
 
-**systemd.** Install `mirrorctl` at `/usr/local/bin/mirrorctl`, accessible to the dynamic user. Place the
+**systemd.** Install `doppel` at `/usr/local/bin/doppel`, accessible to the dynamic user. Place the
 configuration in `/etc/doppelganger/config.toml` and both environment variables in root-only
-`/etc/doppelganger/env`. Set `lock_path = "/run/doppelganger/mirrorctl.lock"` and give the service read access
+`/etc/doppelganger/env`. Set `lock_path = "/run/doppelganger/doppel.lock"` and give the service read access
 to the config and any CA bundle. Install both [units](deploy/systemd), run `systemctl daemon-reload`, then
 `systemctl enable --now doppelganger.timer`. View results with `journalctl -u doppelganger.service`.
 

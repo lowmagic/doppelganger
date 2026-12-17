@@ -3,7 +3,7 @@
 A GitHub account owner needs an available copy of their Git repositories if GitHub goes down or access is lost.
 Manually provisioning Forgejo pull mirrors leaves new repositories unprotected and hides configuration drift.
 
-- **BUILD-1**. Ship an offline-checkable Python package with pinned tooling and a `mirrorctl` command.
+- **BUILD-1**. Ship an offline-checkable Python package with pinned tooling and a `doppel` command.
 - **CONFIG-1**. Accept TOML rules for ownership, eligibility, mirror settings, and runtime limits. Read tokens from the environment.
 - **API-1**. Verify identity, enumerate private and public repositories across configured owners, and abort on an incomplete inventory.
 - **API-2**. Use native pull mirrors. Recheck ambiguous creation responses before retrying. Keep credentials out of clone URLs and output.
@@ -14,5 +14,5 @@ Manually provisioning Forgejo pull mirrors leaves new repositories unprotected a
 
 ## Unknowns
 
-The deployed Forgejo version and organization access will be confirmed by `mirrorctl validate` at first deploy.
+The deployed Forgejo version and organization access will be confirmed by `doppel validate` at first deploy.
 Registry publication and the NAS rollout are tracked in infra.

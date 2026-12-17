@@ -53,7 +53,7 @@ def test_auth_failure_inventory_failure_and_bad_arguments(config_path, credentia
 
 @respx.mock
 def test_discovery_redacts_credentials_in_json_and_uses_config_env(config_path, credentials, monkeypatch):
-    monkeypatch.setenv("MIRRORCTL_CONFIG", str(config_path))
+    monkeypatch.setenv("DOPPEL_CONFIG", str(config_path))
     monkeypatch.delenv("FORGEJO_TOKEN")
     item = gh_repo("example", "repo")
     item["description"] = f"https://user:embedded-secret@github.com/example/repo {credentials.github_token}"

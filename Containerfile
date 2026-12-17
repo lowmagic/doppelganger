@@ -15,5 +15,5 @@ RUN uv sync --frozen --no-dev --no-editable \
     && install -d -o 3107 -g 3107 /data
 
 USER 3107:3107
-ENTRYPOINT ["mirrorctl"]
+ENTRYPOINT ["doppel"]
 CMD ["daemon", "--config", "/config/config.toml"]

@@ -5,7 +5,7 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/mirrorctl apply --config /etc/doppelganger/config.toml
+ExecStart=/usr/local/bin/doppel apply --config /etc/doppelganger/config.toml
 EnvironmentFile=/etc/doppelganger/env
 DynamicUser=yes
 RuntimeDirectory=doppelganger

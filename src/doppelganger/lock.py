@@ -23,7 +23,7 @@ def run_lock(path: Path) -> Iterator[None]:
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as error:
             if error.errno in (errno.EAGAIN, errno.EACCES):
-                raise LockError(f"another mirrorctl run holds {str(path)!r}") from None
+                raise LockError(f"another doppel run holds {str(path)!r}") from None
             raise ConfigError(f"cannot acquire run lock {str(path)!r}: {error.strerror}") from None
         yield
     finally:

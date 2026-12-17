@@ -35,7 +35,7 @@ from doppelganger.reconcile import apply_plan, inspect, sync_mirrors, validate_s
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, pretty_exceptions_enable=False)
 ConfigPath = Annotated[
-    Path, typer.Option("--config", envvar="MIRRORCTL_CONFIG", help="TOML configuration path.")
+    Path, typer.Option("--config", envvar="DOPPEL_CONFIG", help="TOML configuration path.")
 ]
 Repo = Annotated[str | None, typer.Option("--repo", help="Limit reconciliation to a GitHub OWNER/NAME.")]
 Json = Annotated[bool, typer.Option("--json", help="Emit JSON on stdout.")]

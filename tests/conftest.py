@@ -22,7 +22,7 @@ api_url = "{GH}"
 url = "{FJ}"
 
 [reconcile]
-lock_path = "{tmp_path / "mirrorctl.lock"}"
+lock_path = "{tmp_path / "doppel.lock"}"
 retries = 0
 """,
         encoding="utf-8",

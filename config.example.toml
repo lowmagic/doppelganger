@@ -30,5 +30,5 @@ retries = 3
 # timeout_connect_seconds = 10.0
 # timeout_read_seconds = 60.0
 # max_retry_wait_seconds = 120.0
-# lock_path = "/tmp/mirrorctl.lock"
+# lock_path = "/tmp/doppel.lock"
 # daemon_interval = "24h"
