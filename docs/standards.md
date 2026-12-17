@@ -1,10 +1,10 @@
 # Standards
 
-This repository follows the lowmagic [base](https://github.com/lowmagic/.github/blob/main/code-standards/README.md),
-[Python](https://github.com/lowmagic/.github/blob/main/code-standards/python.md), and
-[container](https://github.com/lowmagic/.github/blob/main/code-standards/containers.md) standards by reference.
-The project owns application code, tests, CI, and portable packaging. The infra repository owns deployment values,
-placement, image pins, and encrypted secrets.
+This repository follows the [org standards](org-standards.md) and the standards for its topics
+([containers](org-standards-containers.md), [python](org-standards-python.md)), unchanged copies of
+[lowmagic's](https://github.com/lowmagic/.github/tree/main/code-standards). `.org-standards` lists the topics it
+copies beyond the general one. The project owns application code, tests, CI, and portable packaging. The infra
+repository owns deployment values, placement, image pins, and encrypted secrets.
 
 ## Overrides
 
