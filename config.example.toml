@@ -1,0 +1,34 @@
+[github]
+username = "example"
+organizations = ["example-org"]
+include_private = true
+include_public = true
+include_forks = false
+include_archived = true
+include = ["*"]
+exclude = ["example/scratch-*"]
+# api_url = "https://api.github.com"
+# clone_base_url = "https://github.com"
+
+[forgejo]
+url = "https://git.example.com"
+# Omit owner to keep the original owner/repository structure.
+# owner_map = { "example-org" = "example-mirrors" }
+# owner = "github-mirrors"  # Consolidate into one namespace instead.
+mirror_interval = "1h"
+private = true
+naming_strategy = "org-prefix"
+naming_separator = "--"
+lfs = false
+# ca_bundle = "/config/ca.pem"
+
+[reconcile]
+stale_after_hours = 24
+concurrency = 4
+retries = 3
+# migration_grace_minutes = 30
+# timeout_connect_seconds = 10.0
+# timeout_read_seconds = 60.0
+# max_retry_wait_seconds = 120.0
+# lock_path = "/tmp/mirrorctl.lock"
+# daemon_interval = "24h"

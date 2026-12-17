@@ -1,0 +1,8 @@
+**
+!Containerfile
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!src/doppelganger/
+!src/doppelganger/*.py

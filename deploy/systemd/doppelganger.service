@@ -1,0 +1,21 @@
+[Unit]
+Description=Reconcile GitHub pull mirrors on Forgejo
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/mirrorctl apply --config /etc/doppelganger/config.toml
+EnvironmentFile=/etc/doppelganger/env
+DynamicUser=yes
+RuntimeDirectory=doppelganger
+RuntimeDirectoryMode=0700
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+UMask=0077
