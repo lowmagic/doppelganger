@@ -1,5 +1,8 @@
-name: Check
-on: [push, pull_request]
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -10,3 +13,5 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: uv sync --frozen
       - run: make check
+  standards:
+    uses: lowmagic/.github/.github/workflows/standards-check.yml@main

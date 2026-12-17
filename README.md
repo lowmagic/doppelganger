@@ -1,4 +1,10 @@
-# doppelganger
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/doppelganger-lockup-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/doppelganger-lockup-light.svg" />
+    <img src="docs/assets/doppelganger-lockup-light.svg" alt="doppelganger" width="300" />
+  </picture>
+</p>
 
 `doppel` reconciles a GitHub account and explicitly configured organizations into one-way Forgejo pull mirrors.
 Forgejo schedules Git fetches. Each reconciliation reads fresh inventories and creates missing mirrors or updates
