@@ -83,9 +83,6 @@ Run `docker compose up -d --build` for a local build. For a TrueNAS Custom App, 
 absolute mount paths and a published image pinned by digest. Provide network access to the APIs and ensure
 Forgejo itself can reach GitHub to fetch. There are no inbound ports.
 
-**NAS automation.** The [infra deployment](https://github.com/nathancurry/infra#doppelganger) holds the real
-configuration, encrypted tokens, and image digest.
-
 **systemd.** Install `mirrorctl` at `/usr/local/bin/mirrorctl`, accessible to the dynamic user. Place the
 configuration in `/etc/doppelganger/config.toml` and both environment variables in root-only
 `/etc/doppelganger/env`. Set `lock_path = "/run/doppelganger/mirrorctl.lock"` and give the service read access
